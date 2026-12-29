@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AISSAM SHOP — متجر S للتسوق السريع والدفع عند الاستلام في المغرب." />
+  <title>S | AISSAM SHOP — Premium Electric Blue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg id="svgBrandTemplate" style="display:none" viewBox="0 0 120 120" aria-hidden="true">
+    <path d="M36 24 H84 A10 10 0 0 1 94 34 V48 H52 V60 H88 A10 10 0 0 1 98 70 V88 A10 10 0 0 1 88 98 H32 V82 H76 V72 H40 A10 10 0 0 1 30 62 V34 A10 10 0 0 1 36 24 Z" fill="none" stroke="#087BFF" stroke-width="5" transform="translate(-3,-2)"/>
+    <path d="M36 24 H84 A10 10 0 0 1 94 34 V48 H52 V60 H88 A10 10 0 0 1 98 70 V88 A10 10 0 0 1 88 98 H32 V82 H76 V72 H40 A10 10 0 0 1 30 62 V34 A10 10 0 0 1 36 24 Z" fill="none" stroke="#C0C0C0" stroke-width="4" transform="translate(3,2)"/>
+  </svg>
+
+  <div id="splashScreen" class="splash" aria-hidden="false">
+    <div class="logo-stage">
+      <div class="neon-ring-rotor"></div>
+      <img class="brand-s-img brand-s-anim" data-brand-slot="splash" src="assets/IMG_20261229_214811.jpg" alt="S Brand" />
+    </div>
+    <span class="kicker">S • PREMIUM ELECTRIC BLUE</span>
+    <button type="button" id="skipSplashBtn" class="pill-btn" data-i18n="skip">دخول</button>
+  </div>
+
+  <header class="topbar">
+    <a href="#home" class="brand-btn" data-route="home">
+      <span class="brand-mini"><img class="brand-s-anim" data-brand-slot="header" src="assets/IMG_20261229_214811.jpg" alt="S" /></span>
+      <span>S</span>
+    </a>
+    <nav class="stepper" aria-label="Navigation">
+      <a href="#home" data-step="home" data-route="home" class="active" data-i18n="stepHome">البداية</a>
+      <a href="#hub" data-step="hub" data-route="hub" data-i18n="stepHub">الأقسام</a>
+      <a href="#segment" data-step="segment" data-route="segment" data-i18n="stepSeg">المختارات</a>
+      <a href="#checkout" data-step="checkout" data-route="checkout" data-i18n="stepChk">الطلب</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" id="langToggle" class="pill-btn">FR</button>
+      <a href="#checkout" class="pill-btn" data-route="checkout"><span data-i18n="cart">السلة</span> (<span id="headerCartCount">0</span>)</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section id="view-home" class="view active">
+      <div class="neon-frame hero-center">
+        <div class="hero-logo-wrap"><img class="brand-s-anim" data-brand-slot="hero" src="assets/IMG_20261229_214811.jpg" alt="S" /></div>
+        <p class="kicker">S • COD • MAD</p>
+        <h1 class="air-title" data-i18n="heroTitle">مختارات S — تسوّق سريع والدفع عند الاستلام</h1>
+        <p class="lead" data-i18n="heroLead">إصدارات مختارة بعناية للسوق المغربي بالدرهم، مع تأكيد الطلب قبل الشحن.</p>
+        <div class="hero-actions">
+          <a href="#hub" class="neon-btn primary" data-route="hub" data-i18n="shopNow">تصفّح المختارات</a>
+          <button type="button" id="watchVideoBtn" class="neon-btn secondary" data-i18n="watchVideo">عرض العلامة</button>
+          <a id="followFbBtn" href="#home" class="neon-btn ghost" data-i18n="followUs">صفحتنا</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-hub" class="view">
+      <div class="view-head">
+        <a href="#home" class="pill-btn" data-route="home" data-i18n="back">← البداية</a>
+        <h2 data-i18n="hubTitle">اختر القسم</h2>
+      </div>
+      <div class="hub-grid">
+        <button type="button" class="hub-card" data-segment="discounts"><span class="badge">SALE</span><h3 data-i18n="segDiscounts">تخفيضات</h3><p data-i18n="segDiscountsDesc">أسعار مخفضة على قطع محدودة.</p></button>
+        <button type="button" class="hub-card" data-segment="seasonal"><span class="badge">SEASON</span><h3 data-i18n="segSeasonal">موسمي</h3><p data-i18n="segSeasonalDesc">اختيارات مناسبة للفترة الحالية.</p></button>
+        <button type="button" class="hub-card" data-segment="ads"><span class="badge">SPOTLIGHT</span><h3 data-i18n="segAds">الأكثر طلباً</h3><p data-i18n="segAdsDesc">القطع الأعلى إقبالاً هذا الأسبوع.</p></button>
+      </div>
+    </section>
+
+    <section id="view-segment" class="view">
+      <div class="view-head">
+        <a href="#hub" class="pill-btn" data-route="hub" data-i18n="backHub">← الأقسام</a>
+        <h2 id="segmentTitle">المختارات</h2>
+      </div>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <section id="view-checkout" class="view">
+      <div class="view-head">
+        <a href="#hub" class="pill-btn" data-route="hub" data-i18n="continueShopping">← إضافة المزيد</a>
+        <h2 data-i18n="checkoutTitle">تأكيد الطلب</h2>
+      </div>
+      <form id="checkoutForm" class="neon-frame checkout-form" novalidate>
+        <div id="storageNotice" class="storage-warn" style="display:none"></div>
+        <div id="summaryBox" class="checkout-summary"></div>
+        <input type="text" id="fullName" class="checkout-input" required />
+        <input type="tel" id="phone" class="checkout-input" required />
+        <input type="text" id="city" class="checkout-input" required />
+        <input type="text" id="address" class="checkout-input" required />
+        <button type="submit" id="submitOrderBtn" class="neon-btn primary" data-i18n="submitOrder">إرسال الطلب (الدفع عند الاستلام)</button>
+        <p id="statusMsg"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>S • AISSAM SHOP</span>
+    <span>ESSAMGANI AISSAM</span>
+  </footer>
+
+  <dialog id="videoModal" class="modal">
+    <div class="modal-bar"><strong data-i18n="watchVideo">عرض العلامة</strong><button type="button" id="closeVideoBtn" aria-label="Close">✕</button></div>
+    <video id="brandVideo" controls playsinline preload="none"><source src="assets/promo.mp4" type="video/mp4" /></video>
+  </dialog>
+
+  <dialog id="detailModal" class="modal">
+    <div class="modal-bar"><strong id="detailTitle"></strong><button type="button" id="closeDetailBtn" aria-label="Close">✕</button></div>
+    <img id="detailImg" src="" alt="" class="detail-img" />
+    <p id="detailDesc" class="detail-desc"></p>
+    <div class="detail-footer"><span id="detailPrice" class="price"></span><button type="button" id="detailAddBtn" class="neon-btn primary" data-i18n="addToCart">أضف للسلة</button></div>
+  </dialog>
+
+  <div id="checkoutToast" class="checkout-toast" role="region" aria-live="polite">
+    <span id="toastText"></span>
+    <a href="#checkout" id="toastCheckoutBtn" class="neon-btn primary small" data-route="checkout" data-i18n="fillForm">إتمام الطلب</a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
