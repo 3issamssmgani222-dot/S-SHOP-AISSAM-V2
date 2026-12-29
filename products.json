@@ -1,0 +1,68 @@
+[
+  {
+    "id": "disc-01",
+    "segment": "discounts",
+    "nameAr": "ساعة ذكية S1",
+    "nameFr": "Montre S1",
+    "priceMad": 299,
+    "compareMad": 449,
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
+    "descAr": "هيكل معدني خفيف وشاشة واضحة للاستخدام اليومي.",
+    "descFr": "Boîtier léger et écran lisible au quotidien."
+  },
+  {
+    "id": "disc-02",
+    "segment": "discounts",
+    "nameAr": "سماعة محيطية S2",
+    "nameFr": "Casque S2",
+    "priceMad": 219,
+    "compareMad": 329,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+    "descAr": "وسائد مريحة واتصال ثابت للتنقل والعمل.",
+    "descFr": "Coussinets confortables et liaison stable."
+  },
+  {
+    "id": "seas-01",
+    "segment": "seasonal",
+    "nameAr": "حقيبة ظهر S3",
+    "nameFr": "Sac S3",
+    "priceMad": 239,
+    "compareMad": 299,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+    "descAr": "تقسيم داخلي عملي وخامة مقاومة للرذاذ.",
+    "descFr": "Compartiments nets et toile résistante."
+  },
+  {
+    "id": "seas-02",
+    "segment": "seasonal",
+    "nameAr": "مصباح مكتب S4",
+    "nameFr": "Lampe S4",
+    "priceMad": 179,
+    "compareMad": 239,
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80",
+    "descAr": "إضاءة قابلة للتعديل للقراءة والمكتب.",
+    "descFr": "Flux réglable pour bureau et lecture."
+  },
+  {
+    "id": "ads-01",
+    "segment": "ads",
+    "nameAr": "سماعات داخلية S5",
+    "nameFr": "Écouteurs S5",
+    "priceMad": 189,
+    "compareMad": 259,
+    "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80",
+    "descAr": "علبة شحن مدمجة واستجابة سريعة للمكالمات.",
+    "descFr": "Boîtier compact et clarté d'appel."
+  },
+  {
+    "id": "ads-02",
+    "segment": "ads",
+    "nameAr": "منصة شحن S6",
+    "nameFr": "Station S6",
+    "priceMad": 159,
+    "compareMad": 219,
+    "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&q=80",
+    "descAr": "تنظيم يومي للشحن على المكتب أو السرير.",
+    "descFr": "Rangement simple pour bureau ou chevet."
+  }
+]
