@@ -2,14 +2,13 @@
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="AISSAM SHOP — التسوق الإلكتروني في المغرب بالدرهم والدفع عند الاستلام." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AISSAM SHOP — الجيل الجديد من التسوق الإلكتروني في المغرب بالدرهم والدفع عند الاستلام." />
   <title>S | AISSAM SHOP — Next Generation E-Commerce</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/modern.css" />
 </head>
 <body>
   <svg id="svgBrandTemplate" style="display:none" viewBox="0 0 120 120" aria-hidden="true">
@@ -22,66 +21,138 @@
       <span class="brand-mini"><img data-brand-slot="header" src="/IMG_20261229_214811.jpeg" alt="S" /></span>
       <span class="brand-word">AISSAM <em>SHOP</em></span>
     </a>
+
     <nav class="main-nav" aria-label="Primary">
-      <a href="/" data-nav="/" data-i18n="navHome">الرئيسية</a>
-      <a href="/products?offers=1" data-nav="/products?offers=1">العروض</a>
+      <a href="/" data-nav="/">الرئيسية</a>
       <a href="/navigator" data-nav="/navigator">الأقسام</a>
+      <a href="/products" data-nav="/products">المنتجات</a>
+      <a href="/products?offers=1" data-nav="/products?offers=1">العروض</a>
       <a href="/track" data-nav="/track">تتبع الطلب</a>
     </nav>
+
     <div class="top-actions">
       <button type="button" id="openSearchBtn" class="icon-btn" title="بحث">⌕</button>
-      <button type="button" id="openAssistantBtn" class="pill-btn ai-trigger"><span class="ai-dot"></span><span>AI</span></button>
+      <button type="button" id="openAssistantBtn" class="pill-btn ai-trigger">
+        <span class="ai-dot"></span>
+        <span>AI</span>
+      </button>
       <button type="button" id="langToggle" class="pill-btn">FR</button>
       <button type="button" id="openWishlistBtn" class="pill-btn">♡ <span id="wishlistCount">0</span></button>
-      <a href="/cart" class="pill-btn cart-pill" data-nav="/cart"><span data-i18n="cart">السلة</span> (<span id="headerCartCount">0</span>)</a>
+      <a href="/cart" class="pill-btn cart-pill" data-nav="/cart">
+        <span>السلة</span> (<span id="headerCartCount">0</span>)
+      </a>
     </div>
   </header>
 
   <main class="stage">
+    <!-- 1. CINEMATIC HOME -->
     <section id="view-home" class="view">
-      <div class="neon-frame hero-cine">
-        <div class="hero-logo-wrap"><img data-brand-slot="hero" src="/IMG_20261229_214811.jpeg" alt="AISSAM SHOP" /></div>
-        <h1 class="air-title">تسوّق بذكاء واستمتع بتجربة فريدة</h1>
-        <p class="lead">منتجات مختارة للسوق المغربي بالدرهم، مع تأكيد قبل الشحن والدفع عند الاستلام.</p>
-        <div class="hero-actions">
-          <a href="/navigator" class="neon-btn primary" data-nav="/navigator">اكتشف المتجر</a>
-          <button type="button" id="heroAiBtn" class="neon-btn secondary">المساعد الذكي</button>
-          <a href="/products?offers=1" class="neon-btn ghost" data-nav="/products?offers=1">العروض المتاحة</a>
+      <div class="cine-stage">
+        <div class="cine-topbar-inner">
+          <div class="cine-links">
+            <a href="/" data-nav="/" class="active">Home</a>
+            <a href="/navigator" data-nav="/navigator">Categories</a>
+            <a href="/products" data-nav="/products">Products</a>
+            <a href="/products?offers=1" data-nav="/products?offers=1">Offers</a>
+            <a href="/track" data-nav="/track">Support</a>
+          </div>
+          <span class="cine-tag">COD • MAD • MOROCCO</span>
+        </div>
+
+        <div class="cine-grid">
+          <div class="cine-copy">
+            <p class="kicker">AISSAM SHOP • PREMIUM EDITION</p>
+            <h1 class="cine-title">تسوّق بذكاء .. واستمتع بتجربة فريدة</h1>
+            <p class="lead">إصدارات مختارة بعناية للسوق المغربي بالدرهم، مع تأكيد قبل الشحن والدفع عند الاستلام.</p>
+
+            <div class="cine-cta-row">
+              <a id="cineShopNowBtn" href="/product/disc-01" class="neon-btn primary" data-nav="/product/disc-01">SHOP NOW ←</a>
+              <button type="button" id="cineAddSpotlightBtn" class="neon-btn secondary">أضف للسلة</button>
+            </div>
+
+            <div id="cineMiniCards" class="cine-mini-cards"></div>
+          </div>
+
+          <div class="cine-showcase">
+            <div class="cine-halo"></div>
+            <img id="cineMainImg" src="/IMG_20261229_214811.jpeg" alt="Featured Product" />
+            <div class="cine-meta-pill">
+              <strong id="cineMainName">ساعة ذكية S1</strong>
+              <span id="cineMainPrice" class="price">299 MAD</span>
+            </div>
+            <div id="cineThumbs" class="cine-thumbs" aria-label="Product switcher"></div>
+          </div>
         </div>
       </div>
+
       <div class="home-section">
-        <div class="section-head"><h2>المنتجات المميزة</h2><a href="/products" data-nav="/products" class="text-link">عرض الكل</a></div>
+        <div class="section-head">
+          <h2>المنتجات المميزة</h2>
+          <a href="/products" data-nav="/products" class="text-link">عرض الكل ←</a>
+        </div>
         <div id="homeFeaturedGrid" class="products-grid"></div>
       </div>
+
       <div class="home-section">
-        <div class="section-head"><h2>الأقسام الرئيسية</h2></div>
+        <div class="section-head">
+          <h2>الأقسام الرئيسية</h2>
+        </div>
         <div id="homeCategoriesGrid" class="hub-grid"></div>
       </div>
+
       <div class="home-section trust-grid">
-        <article class="trust-card"><h3>توصيل لكل المغرب</h3><p>نوضح لك تكلفة التوصيل قبل تأكيد الطلب.</p></article>
-        <article class="trust-card"><h3>الدفع عند الاستلام</h3><p>لا تحتاج إلى بطاقة بنكية، ادفع نقداً عند استلام طلبك.</p></article>
-        <article class="trust-card"><h3>تأكيد قبل الشحن</h3><p>نراجع كل طلب قبل إرساله. للتواصل: essamgani19@gmail.com</p></article>
-        <article class="trust-card"><h3>أسعار واضحة</h3><p>كل الأسعار معروضة بالدرهم المغربي.</p></article>
+        <article class="trust-card">
+          <span class="badge">DELIVERY</span>
+          <h3>شحن سريع لكل المغرب</h3>
+          <p>توصيل منظم لجميع المدن مع توضيح تكلفة التوصيل قبل التأكيد.</p>
+        </article>
+        <article class="trust-card">
+          <span class="badge">COD</span>
+          <h3>دفع آمن عند الاستلام</h3>
+          <p>لا تحتاج لبطاقة بنكية؛ ادفع نقداً عند استلام طلبك.</p>
+        </article>
+        <article class="trust-card">
+          <span class="badge">SUPPORT</span>
+          <h3>دعم فني متواصل</h3>
+          <p>مراجعة وتأكيد الطلبات قبل الشحن عبر essamgani19@gmail.com.</p>
+        </article>
+        <article class="trust-card">
+          <span class="badge">OFFERS</span>
+          <h3>عروض حصرية ومميزة</h3>
+          <p>اختيارات متجددة بأسعار واضحة وشفافة بالدرهم.</p>
+        </article>
       </div>
     </section>
 
+    <!-- 2. GUIDED SHOPPING NAVIGATOR -->
     <section id="view-navigator" class="view">
-      <div class="view-head"><a href="/" class="pill-btn" data-nav="/">الرئيسية</a><h2>ما الذي تبحث عنه اليوم؟</h2></div>
+      <div class="view-head">
+        <a href="/" class="pill-btn" data-nav="/">← الرئيسية</a>
+        <div>
+          <p class="kicker">GUIDED SHOPPING NAVIGATOR</p>
+          <h2>ما الذي تبحث عنه اليوم؟</h2>
+        </div>
+      </div>
       <div id="navigatorGrid" class="hub-grid"></div>
       <div class="nav-shortcuts">
-        <a href="/products" class="neon-btn primary" data-nav="/products">تصفح جميع المنتجات</a>
-        <a href="/products?offers=1" class="neon-btn secondary" data-nav="/products?offers=1">العروض الخاصة</a>
-        <button type="button" id="navSearchBtn" class="neon-btn ghost">البحث عن منتج</button>
+        <a href="/products" class="neon-btn primary" data-nav="/products">تصفح جميع الأقسام</a>
+        <a href="/products?offers=1" class="neon-btn secondary" data-nav="/products?offers=1">عرض العروض الخاصة</a>
+        <button type="button" id="navSearchBtn" class="neon-btn ghost">البحث عن منتج محدد</button>
       </div>
     </section>
 
+    <!-- 3. PRODUCT DISCOVERY -->
     <section id="view-products" class="view">
-      <div class="view-head"><a href="/navigator" class="pill-btn" data-nav="/navigator">الأقسام</a><h2>المنتجات</h2></div>
+      <div class="view-head">
+        <a href="/navigator" class="pill-btn" data-nav="/navigator">← الأقسام</a>
+        <h2>عرض المنتجات</h2>
+      </div>
+
       <div class="filters-bar neon-panel">
         <input type="search" id="searchInput" class="checkout-input" placeholder="ابحث عن منتج..." />
         <select id="categoryFilter" class="checkout-input"></select>
         <select id="priceFilter" class="checkout-input">
-          <option value="">كل الأسعار</option>
+          <option value="">كل الأسعار (0 - 1000 DH)</option>
           <option value="200">حتى 200 MAD</option>
           <option value="250">حتى 250 MAD</option>
           <option value="300">حتى 300 MAD</option>
@@ -92,65 +163,95 @@
           <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
           <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
         </select>
-        <label class="check-chip"><input type="checkbox" id="offersOnlyFilter" /><span>العروض فقط</span></label>
+        <label class="check-chip">
+          <input type="checkbox" id="offersOnlyFilter" />
+          <span>العروض فقط</span>
+        </label>
         <button type="button" id="openCompareBtn" class="pill-btn">مقارنة (<span id="compareCount">0</span>)</button>
       </div>
+
       <div id="productsGrid" class="products-grid"></div>
     </section>
 
+    <!-- 4. PRODUCT DETAILS -->
     <section id="view-product" class="view">
-      <div class="view-head"><a href="/products" class="pill-btn" data-nav="/products">المنتجات</a><h2>تفاصيل المنتج</h2></div>
+      <div class="view-head">
+        <a href="/products" class="pill-btn" data-nav="/products">← المنتجات</a>
+        <h2>تفاصيل المنتج</h2>
+      </div>
       <div id="productDetailContainer" class="neon-frame"></div>
-      <div class="home-section"><h3>منتجات مشابهة</h3><div id="relatedGrid" class="products-grid"></div></div>
+      <div class="home-section">
+        <h3>منتجات مشابهة</h3>
+        <div id="relatedGrid" class="products-grid"></div>
+      </div>
     </section>
 
+    <!-- 5. SMART CART -->
     <section id="view-cart" class="view">
-      <div class="view-head"><a href="/products" class="pill-btn" data-nav="/products">متابعة التسوق</a><h2>سلة المشتريات</h2></div>
+      <div class="view-head">
+        <a href="/products" class="pill-btn" data-nav="/products">← متابعة التسوق</a>
+        <h2>سلة المشتريات</h2>
+      </div>
       <div id="storageNotice" class="storage-warn" style="display:none"></div>
       <div id="cartContainer" class="cart-layout"></div>
     </section>
 
+    <!-- 6. THREE-STEP PREMIUM CHECKOUT -->
     <section id="view-checkout" class="view">
-      <div class="view-head"><a href="/cart" class="pill-btn" data-nav="/cart">السلة</a><h2>إتمام طلبك</h2></div>
-      <div class="checkout-steps">
-        <div class="c-step active" data-cstep="1"><span>1</span> معلوماتك</div>
-        <div class="c-step" data-cstep="2"><span>2</span> التوصيل</div>
-        <div class="c-step" data-cstep="3"><span>3</span> المراجعة</div>
+      <div class="view-head">
+        <a href="/cart" class="pill-btn" data-nav="/cart">← السلة</a>
+        <h2>إتمام طلبك — 3 مراحل</h2>
       </div>
+
+      <div class="checkout-steps">
+        <div class="c-step active" data-cstep="1"><span>1</span> معلومات العميل</div>
+        <div class="c-step" data-cstep="2"><span>2</span> معلومات التوصيل</div>
+        <div class="c-step" data-cstep="3"><span>3</span> مراجعة الطلب</div>
+      </div>
+
       <form id="checkoutForm" class="neon-frame checkout-form" novalidate>
         <div class="chk-pane active" data-pane="1">
-          <h3>معلوماتك</h3>
-          <input type="text" id="fullName" class="checkout-input" placeholder="الاسم الكامل *" autocomplete="name" required />
-          <input type="tel" id="phone" class="checkout-input" placeholder="رقم الهاتف (06 / 07 / 05) *" autocomplete="tel" required />
-          <div class="pane-actions"><button type="button" class="neon-btn primary" data-next="2">متابعة</button></div>
-        </div>
-        <div class="chk-pane" data-pane="2">
-          <h3>عنوان التوصيل</h3>
-          <input type="text" id="city" class="checkout-input" placeholder="المدينة *" required />
-          <input type="text" id="address" class="checkout-input" placeholder="الحي، الشارع، رقم المنزل *" autocomplete="street-address" required />
-          <textarea id="notes" class="checkout-input" rows="3" placeholder="ملاحظات (اختياري)"></textarea>
+          <h3>المرحلة الأولى — معلومات العميل</h3>
+          <input type="text" id="fullName" class="checkout-input" placeholder="الاسم الكامل *" required />
+          <input type="tel" id="phone" class="checkout-input" placeholder="رقم الهاتف (06 / 07 / 05) *" required />
           <div class="pane-actions">
-            <button type="button" class="neon-btn secondary" data-prev="1">رجوع</button>
-            <button type="button" class="neon-btn primary" data-next="3">متابعة</button>
+            <button type="button" class="neon-btn primary" data-next="2">متابعة ←</button>
           </div>
         </div>
-        <div class="chk-pane" data-pane="3">
-          <h3>مراجعة الطلب</h3>
-          <div id="checkoutReviewBox" class="checkout-summary"></div>
-          <label class="check-chip"><input type="checkbox" id="agreeTerms" required /><span>أوافق على الشروط وتأكيد الطلب</span></label>
+
+        <div class="chk-pane" data-pane="2">
+          <h3>المرحلة الثانية — معلومات التوصيل</h3>
+          <input type="text" id="city" class="checkout-input" placeholder="المدينة (مثال: الدار البيضاء، مكناس، الرباط) *" required />
+          <input type="text" id="address" class="checkout-input" placeholder="العنوان التفصيلي (الحي، الشارع، رقم المنزل) *" required />
+          <textarea id="notes" class="checkout-input" rows="3" placeholder="ملاحظات إضافية (اختياري)"></textarea>
           <div class="pane-actions">
-            <button type="button" class="neon-btn secondary" data-prev="2">رجوع</button>
-            <button type="submit" id="submitOrderBtn" class="neon-btn primary">تأكيد الطلب</button>
+            <button type="button" class="neon-btn secondary" data-prev="1">→ رجوع</button>
+            <button type="button" class="neon-btn primary" data-next="3">متابعة ←</button>
+          </div>
+        </div>
+
+        <div class="chk-pane" data-pane="3">
+          <h3>المرحلة الثالثة — مراجعة الطلب</h3>
+          <div id="checkoutReviewBox" class="checkout-summary"></div>
+          <label class="check-chip" style="margin-top:8px">
+            <input type="checkbox" id="agreeTerms" required />
+            <span>أوافق على الشروط والأحكام وتأكيد الطلب عند الاستلام</span>
+          </label>
+          <div class="pane-actions">
+            <button type="button" class="neon-btn secondary" data-prev="2">→ رجوع</button>
+            <button type="submit" id="submitOrderBtn" class="neon-btn primary">✓ تأكيد الطلب</button>
           </div>
         </div>
         <p id="statusMsg"></p>
       </form>
     </section>
 
+    <!-- 7. ORDER SUCCESS -->
     <section id="view-success" class="view">
       <div class="neon-frame hero-cine">
-        <h2>تم إرسال طلبك بنجاح</h2>
-        <p class="lead">شكراً لثقتك في AISSAM SHOP. سنتواصل معك لتأكيد تفاصيل التوصيل.</p>
+        <span class="badge">ORDER CONFIRMED</span>
+        <h2>تم تأكيد طلبك بنجاح!</h2>
+        <p class="lead">شكراً لثقتك في AISSAM SHOP. سيتم التواصل معك قريباً لتأكيد تفاصيل التوصيل.</p>
         <div id="successOrderBox" class="checkout-summary" style="width:100%;max-width:560px;text-align:start"></div>
         <div class="hero-actions">
           <a href="/track" class="neon-btn secondary" data-nav="/track">تتبع الطلب</a>
@@ -159,59 +260,80 @@
       </div>
     </section>
 
+    <!-- 8. ORDER TRACKING -->
     <section id="view-track" class="view">
-      <div class="view-head"><a href="/" class="pill-btn" data-nav="/">الرئيسية</a><h2>تتبع طلبك</h2></div>
+      <div class="view-head">
+        <a href="/" class="pill-btn" data-nav="/">← الرئيسية</a>
+        <h2>تتبع طلبك</h2>
+      </div>
       <div class="neon-frame" style="display:grid;gap:16px">
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <input type="text" id="trackInput" class="checkout-input" placeholder="رقم الطلب مثل AS-123456" style="max-width:340px" />
-          <button type="button" id="trackBtn" class="neon-btn primary">عرض الطلب</button>
+          <input type="text" id="trackInput" class="checkout-input" placeholder="أدخل رقم الطلب مثل AS-123456" style="max-width:340px" />
+          <button type="button" id="trackBtn" class="neon-btn primary">متابعة التتبع</button>
         </div>
-        <div id="trackResult" class="checkout-summary">أدخل رقم الطلب لعرض تفاصيله.</div>
+        <div class="track-steps">
+          <div class="t-step done"><span>✓</span> تم التأكيد</div>
+          <div class="t-step active"><span>⚙</span> قيد التجهيز</div>
+          <div class="t-step"><span>🚚</span> خرج للتوصيل</div>
+          <div class="t-step"><span>📦</span> تم التسليم</div>
+        </div>
+        <div id="trackResult" class="checkout-summary">أدخل رقم الطلب لعرض حالته الحالية.</div>
       </div>
     </section>
 
+    <!-- 9. OPTIONAL ADMIN DASHBOARD (LOCAL PREVIEW) -->
     <section id="view-admin" class="view">
-      <div class="view-head"><a href="/" class="pill-btn" data-nav="/">الرئيسية</a><h2>لوحة التحكم (معاينة محلية)</h2></div>
-      <div class="storage-warn">الأرقام محسوبة من الطلبات المسجلة في هذا المتصفح فقط.</div>
+      <div class="view-head">
+        <a href="/" class="pill-btn" data-nav="/">← الرئيسية</a>
+        <h2>لوحة التحكم (معاينة محلية)</h2>
+      </div>
+      <div class="storage-warn">وضع معاينة محلي: الأرقام التالية محسوبة من الطلبات المسجلة محلياً في هذا المتصفح وليست متصلة بقاعدة بيانات خادم.</div>
       <div class="trust-grid" id="adminStatsGrid"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div><strong>AISSAM SHOP</strong><p>التسوق الذكي والدفع عند الاستلام في المغرب</p></div>
+    <div>
+      <strong>S • AISSAM SHOP</strong>
+      <p>التسوق الذكي والدفع عند الاستلام في المغرب</p>
+    </div>
     <div class="footer-links">
       <a href="/products" data-nav="/products">المنتجات</a>
       <a href="/navigator" data-nav="/navigator">الأقسام</a>
       <a href="/track" data-nav="/track">تتبع الطلب</a>
+      <a href="/admin" data-nav="/admin">لوحة التحكم</a>
       <a href="mailto:essamgani19@gmail.com">essamgani19@gmail.com</a>
     </div>
     <span>© 2026 ESSAMGANI AISSAM</span>
   </footer>
 
-  <nav class="main-nav mobile-nav" aria-label="Mobile">
-    <a href="/" data-nav="/">الرئيسية</a>
-    <a href="/products" data-nav="/products">المنتجات</a>
-    <a href="/navigator" data-nav="/navigator">الأقسام</a>
-    <a href="/track" data-nav="/track">تتبع الطلب</a>
-  </nav>
-
+  <!-- AI ASSISTANT DRAWER -->
   <aside id="aiDrawer" class="ai-drawer" aria-hidden="true">
     <div class="ai-head">
-      <div><strong>AISSAM AI SHOPPING ASSISTANT</strong><small id="aiModeBadge">Verified Catalog Filter</small></div>
+      <div>
+        <strong>AISSAM AI SHOPPING ASSISTANT</strong>
+        <small id="aiModeBadge">Verified Catalog Filter</small>
+      </div>
       <button type="button" id="closeAiBtn" class="icon-btn">✕</button>
     </div>
     <div id="aiMessages" class="ai-messages"></div>
     <form id="aiForm" class="ai-form">
-      <input type="text" id="aiInput" class="checkout-input" placeholder="مثال: منتج بميزانية 300 درهم" />
+      <input type="text" id="aiInput" class="checkout-input" placeholder="مثال: أبحث عن منتج بميزانية 300 درهم..." />
       <button type="submit" class="neon-btn primary small">إرسال</button>
     </form>
   </aside>
 
+  <!-- COMPARE / WISHLIST MODAL -->
   <dialog id="utilityModal" class="modal">
-    <div class="modal-bar"><strong id="utilityModalTitle"></strong><button type="button" id="closeUtilityModal" class="icon-btn">✕</button></div>
+    <div class="modal-bar">
+      <strong id="utilityModalTitle"></strong>
+      <button type="button" id="closeUtilityModal" class="icon-btn">✕</button>
+    </div>
     <div id="utilityModalBody"></div>
   </dialog>
+
   <div id="toast" class="checkout-toast" role="status" aria-live="polite"></div>
+
   <script src="/app.js"></script>
 </body>
 </html>
