@@ -1,16 +1,141 @@
-{
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ],
-  "headers": [
-    {
-      "source": "/products.json",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, max-age=0" }
-      ]
-    }
-  ]
-}
+[
+  {
+    "id": "disc-01",
+    "category": "watches",
+    "categoryAr": "ساعات ذكية",
+    "categoryFr": "Montres",
+    "categoryDescAr": "تصاميم معدنية خفيفة للاستخدام اليومي.",
+    "categoryDescFr": "Designs légers et élégants au quotidien.",
+    "nameAr": "ساعة ذكية S1",
+    "nameFr": "Montre S1",
+    "priceMad": 299,
+    "compareMad": 449,
+    "inStock": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isOffer": true,
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&q=85",
+      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=900&q=85"
+    ],
+    "descAr": "هيكل معدني خفيف وشاشة واضحة للاستخدام اليومي مع عمر بطارية عملي.",
+    "descFr": "Boîtier métallique léger et écran clair pour un usage quotidien.",
+    "specs": ["شاشة عالية الوضوح", "هيكل مقاوم للرذاذ", "متوافقة مع Android وiOS", "الدفع عند الاستلام"]
+  },
+  {
+    "id": "disc-02",
+    "category": "audio",
+    "categoryAr": "صوتيات وسماعات",
+    "categoryFr": "Audio & Casques",
+    "categoryDescAr": "وضوح صوتي واتصال ثابت للعمل والتنقل.",
+    "categoryDescFr": "Son clair et connexion stable en déplacement.",
+    "nameAr": "سماعة محيطية S2",
+    "nameFr": "Casque S2",
+    "priceMad": 219,
+    "compareMad": 329,
+    "inStock": true,
+    "isFeatured": true,
+    "isNew": false,
+    "isOffer": true,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=85"
+    ],
+    "descAr": "وسائد أذن مريحة واتصال ثابت للاستخدام الطويل أثناء الدراسة أو العمل.",
+    "descFr": "Coussinets confortables et liaison stable pour le travail et les études.",
+    "specs": ["عزل مريح للضوضاء", "اتصال لاسلكي مستقر", "تصميم قابل للطي", "ضمان التأكد قبل الدفع"]
+  },
+  {
+    "id": "seas-01",
+    "category": "accessories",
+    "categoryAr": "إكسسوارات يومية",
+    "categoryFr": "Accessoires",
+    "categoryDescAr": "قطع عملية للمكتب والتنقل والدراسة.",
+    "categoryDescFr": "Pièces pratiques pour bureau et déplacements.",
+    "nameAr": "حقيبة ظهر S3",
+    "nameFr": "Sac à dos S3",
+    "priceMad": 239,
+    "compareMad": 299,
+    "inStock": true,
+    "isFeatured": false,
+    "isNew": true,
+    "isOffer": true,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900&q=85"
+    ],
+    "descAr": "تقسيم داخلي عملي للحاسوب والأغراض اليومية مع خامة مقاومة للرذاذ.",
+    "descFr": "Compartiments pratiques et toile résistante aux éclaboussures.",
+    "specs": ["مساحة للحاسوب المحمول", "خامة مقاومة للرذاذ", "حمالات مريحة للكتف", "توصيل لجميع المدن"]
+  },
+  {
+    "id": "seas-02",
+    "category": "accessories",
+    "categoryAr": "إكسسوارات يومية",
+    "categoryFr": "Accessoires",
+    "categoryDescAr": "قطع عملية للمكتب والتنقل والدراسة.",
+    "categoryDescFr": "Pièces pratiques pour bureau et déplacements.",
+    "nameAr": "مصباح مكتب S4",
+    "nameFr": "Lampe de bureau S4",
+    "priceMad": 179,
+    "compareMad": 239,
+    "inStock": true,
+    "isFeatured": true,
+    "isNew": true,
+    "isOffer": false,
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900&q=85"
+    ],
+    "descAr": "إضاءة مكتبية هادئة وقابلة للتعديل للقراءة والعمل الليلي دون إجهاد.",
+    "descFr": "Éclairage réglable pour la lecture et le bureau.",
+    "specs": ["إضاءة قابلة للتعديل", "استهلاك طاقة منخفض", "تصميم مكتبي عصري", "لون أسود/معدني"]
+  },
+  {
+    "id": "ads-01",
+    "category": "audio",
+    "categoryAr": "صوتيات وسماعات",
+    "categoryFr": "Audio & Casques",
+    "categoryDescAr": "وضوح صوتي واتصال ثابت للعمل والتنقل.",
+    "categoryDescFr": "Son clair et connexion stable en déplacement.",
+    "nameAr": "سماعات داخلية S5",
+    "nameFr": "Écouteurs S5",
+    "priceMad": 189,
+    "compareMad": 259,
+    "inStock": true,
+    "isFeatured": false,
+    "isNew": true,
+    "isOffer": true,
+    "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=700&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=900&q=85"
+    ],
+    "descAr": "علبة شحن مدمجة واستجابة سريعة للمكالمات اليومية والاستماع المتنقل.",
+    "descFr": "Boîtier compact et bonne clarté d'appel.",
+    "specs": ["علبة شحن محمولة", "ميكروفون للمكالمات", "اقتران تلقائي سريع", "مناسبة للتنقل"]
+  },
+  {
+    "id": "ads-02",
+    "category": "watches",
+    "categoryAr": "ساعات ذكية",
+    "categoryFr": "Montres",
+    "categoryDescAr": "تصاميم معدنية خفيفة للاستخدام اليومي.",
+    "categoryDescFr": "Designs légers et élégants au quotidien.",
+    "nameAr": "منصة شحن S6",
+    "nameFr": "Station de charge S6",
+    "priceMad": 159,
+    "compareMad": 219,
+    "inStock": true,
+    "isFeatured": true,
+    "isNew": false,
+    "isOffer": true,
+    "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=700&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=900&q=85"
+    ],
+    "descAr": "تنظيم يومي للشحن على المكتب أو السرير بدون فوضى أسلاك.",
+    "descFr": "Organisation simple pour bureau ou table de chevet.",
+    "specs": ["تنظيم أنيق للشحن", "قاعدة ثابتة مضادة للانزلاق", "حجم مدمج", "توافق واسع"]
+  }
+]
