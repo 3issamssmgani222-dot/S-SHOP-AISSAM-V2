@@ -1,5 +1,6 @@
 (() => {
   const ORDER_EMAIL = "essamgani19@gmail.com";
+  const BRAND_LOGO_SRC = "/IMG_20261229_214811.jpeg";
   const SHIPPING_MAD = 25;
   const FREE_SHIPPING_THRESHOLD = 400;
   const CART_KEY = "aissam_cart_v3";
@@ -17,7 +18,8 @@
   let lastOrder = null;
   let storageOk = true;
   let currentCheckoutStep = 1;
-  let activeSpotlightId = null;
+  let activeSpotlightId = "brand";
+  let activePreset = "all";
 
   function safeRead(key, fallback) {
     try {
@@ -159,101 +161,78 @@
   }
 
   function renderCineShowcase() {
-    if (!products.length) return;
-    const spotlight = products.find((p) => p.id === activeSpotlightId) || products[0];
-    activeSpotlightId = spotlight.id;
-
     const mainImg = document.getElementById("cineMainImg");
     const mainName = document.getElementById("cineMainName");
     const mainPrice = document.getElementById("cineMainPrice");
-    const shopBtn = document.getElementById("cineShopNowBtn");
-    const addBtn = document.getElementById("cineAddSpotlightBtn");
     const thumbs = document.getElementById("cineThumbs");
     const miniCards = document.getElementById("cineMiniCards");
 
+    const isBrand = activeSpotlightId === "brand" || !products.length;
+    const spotlight = products.find((p) => p.id === activeSpotlightId);
+
     if (mainImg) {
-      mainImg.src = spotlight.image || FALLBACK_IMG;
-      mainImg.alt = nameOf(spotlight);
-      mainImg.onerror = () => { mainImg.src = FALLBACK_IMG; };
+      mainImg.src = isBrand ? BRAND_LOGO_SRC : (spotlight?.image || BRAND_LOGO_SRC);
+      mainImg.alt = isBrand ? "AISSAM SHOP S" : nameOf(spotlight);
     }
-    if (mainName) mainName.textContent = nameOf(spotlight);
-    if (mainPrice) mainPrice.textContent = `${spotlight.priceMad} MAD`;
-    if (shopBtn) {
-      shopBtn.href = `/product/${spotlight.id}`;
-      shopBtn.setAttribute("data-nav", `/product/${spotlight.id}`);
-    }
-    if (addBtn) {
-      addBtn.onclick = () => addToCart(spotlight);
-    }
+    if (mainName) mainName.textContent = isBrand ? "AISSAM SHOP • S" : nameOf(spotlight);
+    if (mainPrice) mainPrice.textContent = isBrand ? "BRAND" : `${spotlight.priceMad} MAD`;
 
     if (thumbs) {
-      thumbs.innerHTML = products.slice(0, 4).map((p) => `
-        <button type="button" class="${p.id === spotlight.id ? "active" : ""}" data-spot="${p.id}" title="${nameOf(p)}">
-          <img src="${p.image || FALLBACK_IMG}" alt="${nameOf(p)}" />
+      const items = [{ id: "brand", image: BRAND_LOGO_SRC, label: "S Brand" }, ...products.slice(0, 3).map((p) => ({ id: p.id, image: p.image, label: nameOf(p) }))];
+      thumbs.innerHTML = items.map((it) => `
+        <button type="button" class="${it.id === activeSpotlightId ? "active" : ""}" data-spot="${it.id}" title="${it.label}">
+          <img src="${it.image || FALLBACK_IMG}" alt="${it.label}" />
         </button>
       `).join("");
-      thumbs.querySelectorAll("[data-spot]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeSpotlightId = btn.dataset.spot;
-          renderCineShowcase();
-        });
-      });
+      thumbs.querySelectorAll("[data-spot]").forEach((btn) => btn.addEventListener("click", () => {
+        activeSpotlightId = btn.dataset.spot;
+        renderCineShowcase();
+      }));
     }
 
     if (miniCards) {
-      const picks = products.filter((p) => p.id !== spotlight.id).slice(0, 2);
-      miniCards.innerHTML = picks.map((p) => `
-        <button type="button" class="cine-mini-card" data-spot="${p.id}">
-          <img src="${p.image || FALLBACK_IMG}" alt="${nameOf(p)}" />
+      const picks = getCategories().slice(0, 2);
+      miniCards.innerHTML = picks.map((c) => `
+        <a href="/products?category=${c.key}" class="cine-mini-card" data-nav="/products?category=${c.key}">
+          <img src="${c.image || FALLBACK_IMG}" alt="${lang === "ar" ? c.titleAr : c.titleFr}" />
           <div>
-            <small>${p.isOffer ? "عرض خاص" : catOf(p)}</small>
-            <strong>${nameOf(p)}</strong>
-            <span class="price" style="font-size:0.82rem">${p.priceMad} MAD</span>
+            <small>قسم مختار</small>
+            <strong>${lang === "ar" ? c.titleAr : c.titleFr}</strong>
+            <span class="price" style="font-size:0.78rem">SHOP NOW</span>
           </div>
-        </button>
+        </a>
       `).join("");
-      miniCards.querySelectorAll("[data-spot]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeSpotlightId = btn.dataset.spot;
-          renderCineShowcase();
-        });
-      });
+      bindCardEvents(miniCards);
     }
   }
 
   function renderHome() {
     renderCineShowcase();
-    const feat = document.getElementById("homeFeaturedGrid");
-    if (feat) {
-      feat.innerHTML = products.filter((p) => p.isFeatured).slice(0, 4).map(productCardHTML).join("");
-      bindCardEvents(feat);
-    }
-    const cats = document.getElementById("homeCategoriesGrid");
-    if (cats) {
-      cats.innerHTML = getCategories().map((c) => `
-        <a href="/products?category=${c.key}" class="hub-card" data-nav="/products?category=${c.key}" style="text-decoration:none;color:inherit">
-          <img src="${c.image || FALLBACK_IMG}" alt="${lang === "ar" ? c.titleAr : c.titleFr}" />
-          <h3>${lang === "ar" ? c.titleAr : c.titleFr}</h3>
-          <p style="color:var(--muted);font-size:0.88rem">${lang === "ar" ? c.descAr : c.descFr}</p>
-        </a>
-      `).join("");
-      bindCardEvents(cats);
-    }
   }
 
   function renderNavigator() {
     const grid = document.getElementById("navigatorGrid");
-    if (!grid) return;
-    grid.innerHTML = getCategories().map((c) => `
-      <div class="hub-card">
-        <img src="${c.image || FALLBACK_IMG}" alt="${lang === "ar" ? c.titleAr : c.titleFr}" />
-        <span class="badge">CATEGORY</span>
-        <h3>${lang === "ar" ? c.titleAr : c.titleFr}</h3>
-        <p style="color:var(--muted);font-size:0.88rem">${lang === "ar" ? c.descAr : c.descFr}</p>
-        <a href="/products?category=${c.key}" class="neon-btn primary small" data-nav="/products?category=${c.key}">متابعة ←</a>
-      </div>
-    `).join("");
-    bindCardEvents(grid);
+    const pGrid = document.getElementById("navigatorProductsGrid");
+    if (grid) {
+      grid.innerHTML = getCategories().map((c) => `
+        <div class="hub-card">
+          <img src="${c.image || FALLBACK_IMG}" alt="${lang === "ar" ? c.titleAr : c.titleFr}" />
+          <span class="badge">CATEGORY</span>
+          <h3>${lang === "ar" ? c.titleAr : c.titleFr}</h3>
+          <p style="color:var(--muted);font-size:0.88rem">${lang === "ar" ? c.descAr : c.descFr}</p>
+          <a href="/products?category=${c.key}" class="neon-btn primary small" data-nav="/products?category=${c.key}">متابعة ←</a>
+        </div>
+      `).join("");
+      bindCardEvents(grid);
+    }
+    if (pGrid) {
+      let list = [...products];
+      if (activePreset === "offers") list = list.filter((p) => p.isOffer);
+      if (activePreset === "budget200") list = list.filter((p) => p.priceMad <= 200);
+      if (activePreset === "budget300") list = list.filter((p) => p.priceMad <= 300);
+      pGrid.innerHTML = list.map(productCardHTML).join("");
+      bindCardEvents(pGrid);
+    }
   }
 
   function populateCategorySelect() {
@@ -284,11 +263,9 @@
     if (sort === "price-asc") list.sort((a, b) => a.priceMad - b.priceMad);
     else if (sort === "price-desc") list.sort((a, b) => b.priceMad - a.priceMad);
 
-    if (!list.length) {
-      grid.innerHTML = `<div class="neon-panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">لا توجد منتجات مطابقة لخيارات البحث الحالية.</div>`;
-      return;
-    }
-    grid.innerHTML = list.map(productCardHTML).join("");
+    grid.innerHTML = list.length
+      ? list.map(productCardHTML).join("")
+      : `<div class="neon-panel" style="grid-column:1/-1;text-align:center;color:var(--muted)">لا توجد منتجات مطابقة لخيارات البحث الحالية.</div>`;
     bindCardEvents(grid);
   }
 
@@ -315,7 +292,6 @@
           </div>
           <p style="color:var(--muted)">${descOf(p)}</p>
           <ul class="specs-list">${(p.specs || []).map((s) => `<li>${s}</li>`).join("")}</ul>
-          <p style="font-size:0.86rem;color:var(--silver);margin-bottom:14px">التوصيل: ${SHIPPING_MAD} MAD (مجاني فوق ${FREE_SHIPPING_THRESHOLD} MAD) • الدفع عند الاستلام</p>
           <div class="hero-actions" style="justify-content:flex-start">
             <button type="button" id="detailAddBtn" class="neon-btn primary">أضف إلى السلة</button>
             <button type="button" class="neon-btn secondary" data-wish="${p.id}">${wishlist.includes(p.id) ? "في المفضلة ♥" : "أضف للمفضلة ♡"}</button>
@@ -340,7 +316,7 @@
     const box = document.getElementById("cartContainer");
     if (!box) return;
     if (!cart.length) {
-      box.innerHTML = `<div class="neon-panel" style="grid-column:1/-1;text-align:center">سلتك فارغة حالياً. <a href="/products" class="text-link" data-nav="/products">تصفح المنتجات</a></div>`;
+      box.innerHTML = `<div class="neon-panel" style="grid-column:1/-1;text-align:center">سلتك فارغة حالياً. <a href="/navigator" class="text-link" data-nav="/navigator">اختر منتجاتك</a></div>`;
       bindCardEvents(box);
       return;
     }
@@ -350,15 +326,12 @@
         ${cart.map((i) => `
           <div class="cart-item">
             <img src="${i.image || FALLBACK_IMG}" alt="${nameOf(i)}" />
-            <div class="cart-item-info">
-              <strong>${nameOf(i)}</strong>
-              <div class="price">${i.priceMad} MAD</div>
-            </div>
+            <div class="cart-item-info"><strong>${nameOf(i)}</strong><div class="price">${i.priceMad} MAD</div></div>
             <div class="qty-btns">
               <button type="button" data-q="${i.id}" data-d="-1">-</button>
               <span>${i.qty}</span>
               <button type="button" data-q="${i.id}" data-d="1">+</button>
-              <button type="button" data-rm="${i.id}" title="حذف">✕</button>
+              <button type="button" data-rm="${i.id}">✕</button>
             </div>
           </div>
         `).join("")}
@@ -388,8 +361,7 @@
 
   function renderCheckoutReview() {
     const box = document.getElementById("checkoutReviewBox");
-    if (!box) return;
-    if (!cart.length) { box.textContent = "السلة فارغة."; return; }
+    if (!box || !cart.length) return;
     const { shipping, total } = calcTotals();
     box.innerHTML = `
       ${cart.map((i) => `<div>• ${nameOf(i)} × ${i.qty} — <strong>${i.priceMad * i.qty} MAD</strong></div>`).join("")}
@@ -412,19 +384,9 @@
     const orders = safeRead(ORDERS_KEY, []);
     const box = document.getElementById("trackResult");
     if (!box) return;
-    const found = orderIdQuery
-      ? orders.find((o) => o.orderId.toLowerCase() === orderIdQuery.trim().toLowerCase())
-      : orders[orders.length - 1];
-    if (!found) {
-      box.textContent = orderIdQuery ? "لم يتم العثور على طلب بهذا الرقم في هذا المتصفح." : "أدخل رقم الطلب لعرض حالته الحالية.";
-      return;
-    }
-    box.innerHTML = `
-      <div>رقم الطلب: <strong class="price">${found.orderId}</strong></div>
-      <div>العميل: <strong>${found.name}</strong> (${found.phone})</div>
-      <div>المدينة: <strong>${found.city}</strong> — ${found.address}</div>
-      <div>الإجمالي عند الاستلام: <strong>${found.total} MAD</strong></div>
-    `;
+    const found = orderIdQuery ? orders.find((o) => o.orderId.toLowerCase() === orderIdQuery.trim().toLowerCase()) : orders[orders.length - 1];
+    if (!found) { box.textContent = "لم يتم العثور على طلب بهذا الرقم في هذا المتصفح."; return; }
+    box.innerHTML = `<div>رقم الطلب: <strong class="price">${found.orderId}</strong></div><div>العميل: <strong>${found.name}</strong> (${found.phone})</div><div>المدينة: <strong>${found.city}</strong> — ${found.address}</div><div>الإجمالي: <strong>${found.total} MAD</strong></div>`;
   }
 
   function renderAdminView() {
@@ -445,55 +407,28 @@
     if (push && location.pathname + location.search !== url.pathname + url.search) {
       history.pushState(null, "", url.pathname + url.search);
     }
-
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-    document.querySelectorAll(".main-nav a").forEach((a) => a.classList.toggle("active", a.getAttribute("data-nav") === path));
+    document.querySelectorAll(".cine-links a").forEach((a) => a.classList.toggle("active", a.getAttribute("data-nav") === path));
 
-    if (path === "/navigator") {
-      document.getElementById("view-navigator").classList.add("active");
-      renderNavigator();
-    } else if (path === "/products") {
+    if (path === "/navigator") { document.getElementById("view-navigator").classList.add("active"); renderNavigator(); }
+    else if (path === "/products") {
       document.getElementById("view-products").classList.add("active");
       if (url.searchParams.get("category")) document.getElementById("categoryFilter").value = url.searchParams.get("category");
       document.getElementById("offersOnlyFilter").checked = url.searchParams.get("offers") === "1";
       renderProducts();
-    } else if (path.startsWith("/product/")) {
-      document.getElementById("view-product").classList.add("active");
-      renderProductDetail(path.replace("/product/", ""));
-    } else if (path === "/cart") {
-      document.getElementById("view-cart").classList.add("active");
-      renderCart();
-    } else if (path === "/checkout") {
-      document.getElementById("view-checkout").classList.add("active");
-      setCheckoutStep(1);
-    } else if (path === "/order-success" && lastOrder) {
+    } else if (path.startsWith("/product/")) { document.getElementById("view-product").classList.add("active"); renderProductDetail(path.replace("/product/", "")); }
+    else if (path === "/cart") { document.getElementById("view-cart").classList.add("active"); renderCart(); }
+    else if (path === "/checkout") { document.getElementById("view-checkout").classList.add("active"); setCheckoutStep(1); }
+    else if (path === "/order-success" && lastOrder) {
       document.getElementById("view-success").classList.add("active");
-      document.getElementById("successOrderBox").innerHTML = `
-        <p>رقم الطلب: <strong class="price">${lastOrder.orderId}</strong></p>
-        <p>العميل: ${lastOrder.name} (${lastOrder.phone})</p>
-        <p>التوصيل: ${lastOrder.city} — ${lastOrder.address}</p>
-        <p>الإجمالي عند الاستلام: <strong>${lastOrder.total} MAD</strong></p>
-      `;
-    } else if (path === "/track") {
-      document.getElementById("view-track").classList.add("active");
-      renderTrackView();
-    } else if (path === "/admin") {
-      document.getElementById("view-admin").classList.add("active");
-      renderAdminView();
-    } else {
-      document.getElementById("view-home").classList.add("active");
-      renderHome();
-    }
+      document.getElementById("successOrderBox").innerHTML = `<p>رقم الطلب: <strong class="price">${lastOrder.orderId}</strong></p><p>العميل: ${lastOrder.name} (${lastOrder.phone})</p><p>التوصيل: ${lastOrder.city} — ${lastOrder.address}</p><p>الإجمالي: <strong>${lastOrder.total} MAD</strong></p>`;
+    } else if (path === "/track") { document.getElementById("view-track").classList.add("active"); renderTrackView(); }
+    else if (path === "/admin") { document.getElementById("view-admin").classList.add("active"); renderAdminView(); }
+    else { document.getElementById("view-home").classList.add("active"); renderHome(); }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function renderAllViews() {
-    renderHome();
-    renderNavigator();
-    renderProducts();
-    renderCart();
-    updateCounters();
-  }
+  function renderAllViews() { renderHome(); renderNavigator(); renderProducts(); renderCart(); updateCounters(); }
 
   // AI ASSISTANT
   const aiDrawer = document.getElementById("aiDrawer");
@@ -519,14 +454,9 @@
     aiMessages.scrollTop = aiMessages.scrollHeight;
   }
 
-  document.getElementById("aiForm")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const input = document.getElementById("aiInput");
-    const q = input.value.trim();
-    if (!q) return;
-    input.value = "";
+  async function runAiQuery(q) {
+    if (!q.trim()) return;
     appendAiMsg(q, true);
-
     const budgetMatch = q.match(/(\d{2,5})/);
     const maxBudget = budgetMatch ? Number(budgetMatch[1]) : null;
     const matched = products.filter((p) => {
@@ -550,16 +480,39 @@
         appendAiMsg(data.reply, false, matched);
         return;
       }
-    } catch { /* fallback below */ }
+    } catch {}
 
     document.getElementById("aiModeBadge").textContent = "Verified Catalog Filter";
     const msg = matched.length
       ? (maxBudget ? `هذه المنتجات المتوفرة فعلياً ضمن ميزانية ${maxBudget} درهم:` : "هذه أقرب المنتجات المتوفرة حالياً في المتجر:")
       : "لم أجد منتجاً مطابقاً لهذه الميزانية أو الكلمة في الكتالوج الحالي.";
     appendAiMsg(msg, false, matched);
+  }
+
+  document.getElementById("aiForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("aiInput");
+    const q = input.value;
+    input.value = "";
+    runAiQuery(q);
   });
 
-  // EVENTS
+  document.querySelectorAll("[data-ai-prompt]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      aiDrawer.classList.add("open");
+      runAiQuery(btn.dataset.aiPrompt);
+    });
+  });
+
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activePreset = btn.dataset.preset;
+      renderNavigator();
+    });
+  });
+
   document.body.addEventListener("click", (e) => {
     const nav = e.target.closest("[data-nav]");
     if (nav) { e.preventDefault(); navigate(nav.getAttribute("data-nav")); }
@@ -585,11 +538,7 @@
   document.getElementById("heroAiBtn")?.addEventListener("click", openAi);
   document.getElementById("closeAiBtn")?.addEventListener("click", () => aiDrawer.classList.remove("open"));
   document.getElementById("openSearchBtn")?.addEventListener("click", () => { navigate("/products"); document.getElementById("searchInput")?.focus(); });
-  document.getElementById("navSearchBtn")?.addEventListener("click", () => { navigate("/products"); document.getElementById("searchInput")?.focus(); });
-
-  document.getElementById("trackBtn")?.addEventListener("click", () => {
-    renderTrackView(document.getElementById("trackInput")?.value || "");
-  });
+  document.getElementById("trackBtn")?.addEventListener("click", () => renderTrackView(document.getElementById("trackInput")?.value || ""));
 
   const modal = document.getElementById("utilityModal");
   document.getElementById("closeUtilityModal")?.addEventListener("click", () => modal.close());
@@ -608,7 +557,6 @@
     modal.showModal();
   });
 
-  // THREE-STEP CHECKOUT
   const isMaPhone = (v) => /^(?:\+212|00212|0)?[567]\d{8}$/.test(v.replace(/[\s()-]/g, ""));
   document.querySelectorAll("[data-next]").forEach((btn) => btn.addEventListener("click", () => {
     const next = Number(btn.dataset.next);
